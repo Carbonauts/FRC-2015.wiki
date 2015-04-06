@@ -1,8 +1,8 @@
 # Robot  
 The [Robot.java](https://github.com/Carbonauts/FRC-2015/blob/master/src/org/usfirst/frc/team1829/robot/Robot.java) file is where main execution of the program begins.  Team 1829 used the IterativeRobot template but applied a command based structure to it.  Robot.java houses one static instance of each Subsystem, all of which are constructed in robotInit().  These can be retrieved by any file in the project by using the getter for that subsystem (e.g. Drive drive = Robot.getDrive()).  
 
-## Periodic
-In autonomousPeriodic() and teleopPeriodic(), Scheduler.getInstance().run() is used to drive the command-based support code.  Each time Scheduler.getInstance().run() is called, every command currently active gets its initialize(), execute(), or end() functions called, depending on what state that command is in.  
+## Periodics
+In autonomousPeriodic() and teleopPeriodic(), Scheduler.getInstance().run() is used to drive the command-based support code.  Each time Scheduler.getInstance().run() is called, every command currently active gets its initialize(), execute(), or end() functions called, depending on what state that command is in.  The disabledPeriodic() is used almost exclusively for debugging or status-checking purposes (see getSubsystemFeedback() and updateSubsystemDSOutputs() below).
 
 ## Inits
 In autonomousInit(), all that is done is adding whatever autonomous routines should be executed during autonomousPeriodic().  Commands should not be added in the teleopInit() block as a general practice except for when testing, because if a command launched in teleopInit() is somehow terminated, there is no way to relaunch it unless you explicitly do so elsewhere, in which case it should have been launched elsewhere anyway.  
