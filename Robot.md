@@ -4,6 +4,9 @@ The [Robot.java](https://github.com/Carbonauts/FRC-2015/blob/master/src/org/usfi
 ## Periodics
 In autonomousPeriodic() and teleopPeriodic(), Scheduler.getInstance().run() is used to drive the command-based support code.  Each time Scheduler.getInstance().run() is called, every command currently active gets its initialize(), execute(), or end() functions called, depending on what state that command is in.  The disabledPeriodic() is used almost exclusively for debugging or status-checking purposes (see getSubsystemFeedback() and updateSubsystemDSOutputs() below).
 
+### teleopPeriodic()
+The teleopPeriodic() deserves a little extra attention.  In it, Scheduler.getInstance().run() is called each time, which is critical, but it is also used as a launchpad for commands.  A select few commands are set as Subsystem defaults and seem to run invisibly (but are actually an effect of the Scheduler.getInstance().run()), but other commands need to be executed explicitly.  Using the active CarbonUI through getUI(), we determine whether a command should be launched or terminated.  We used a layout that allowed a command to run as long as it's corresponding button in the active CarbonUI is being held down, and becomes terminated when the button is released (allowing for default commands to return to the foreground).
+
 ## Inits
 In autonomousInit(), all that is done is adding whatever autonomous routines should be executed during autonomousPeriodic().  Commands should not be added in the teleopInit() block as a general practice except for when testing, because if a command launched in teleopInit() is somehow terminated, there is no way to relaunch it unless you explicitly do so elsewhere, in which case it should have been launched elsewhere anyway.  
 
