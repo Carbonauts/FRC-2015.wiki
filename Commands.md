@@ -5,3 +5,11 @@ If you've read the wiki page for [Subsystems](https://github.com/Carbonauts/FRC-
 Now let's take a look at some commands used by the Carbonauts.
 
 ## Operator Commands
+
+Operator Commands are typically default commands that belong to a Subsystem.  A default command is one that a subsystem will automatically launch if it finds that there are no active commands using it (the subsystem knows this because commands that use it "require()" that subsystem).  Operator Commands do not self-terminate, rather they last forever until another command that requires the same subsystem is launched, at which point the new command "interrupts" the old command.  Often, Operator Commands are used to continuously update a motor in a subsystem using the input from a Joystick, such as in OperatorDriveCommand, OperatorTurretCommand, and OperatorElevatorCommand.
+
+## Single-Purpose Commands
+
+The commands which are not designated as operator commands are intended to perform a single action and, if necessary, terminate.  Single-purpose commands should override the Command constructor with blank parameters as well as with parameters for a timeout.  These two constructors should call super(); and super(double timeout); respectively.  An example of this is the JawExtendCommand, in which the command instructs the jaw to be opening for as long as the open limit is not hit, then once the open limit is hit the command terminates.  A timeout can be added to terminate the command after a set time regardless of other factors.  If no timeout parameter is set and a command has no terminating case, then it is necessary to implement a separate command intended specifically for stopping a particular subsystem.  This is the case with a command such as ConveyerInCommand with no specified timeout.  In order to stop the conveyer, the dedicated ConveyerStopCommand must be launched.
+
+It is important to note that one of the reasons for making commands fit this single-purpose schema is in order to provide simple building blocks for autonomous commands.  Another WPILib class, CommandGroup, is highly useful in its ability to manage smaller commands through sequencing and timing.  Providing building-block commands with specialized terminating cases or timeout constructors helps to make managing the execution of a CommandGroup much easier.
